@@ -5,6 +5,19 @@ namespace Ameax\FilamentSettings\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Crypt;
 
+/**
+ * @property int $id
+ * @property string $key
+ * @property mixed $value
+ * @property string $type
+ * @property string $group
+ * @property string|null $tab
+ * @property int $order
+ * @property array<string, mixed>|null $metadata
+ * @property-read string|null $raw_value
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ */
 class Setting extends Model
 {
     protected $fillable = [

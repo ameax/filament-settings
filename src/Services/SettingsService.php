@@ -83,7 +83,7 @@ class SettingsService
     protected static function getDefinition(string $key): array
     {
         $parts = explode('.', $key);
-        $group = $parts[0] ?? 'general';
+        $group = $parts[0];
 
         $groups = config('filament-settings.definitions', []);
 
