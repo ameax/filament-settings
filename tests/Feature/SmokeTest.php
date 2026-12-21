@@ -67,3 +67,26 @@ it('registers the settings page on a Filament panel', function () {
     expect($panel->getPages())->toContain(ManageSettings::class)
         ->and(FilamentSettingsPlugin::make()->getId())->toBe('filament-settings');
 });
+
+it('renders checkbox fields with wire:model.live only when the definition is live', function (bool $live, string $expected) {
+    $html = view('filament-settings::partials.setting-field', [
+        'key' => 'localesEnabled',
+        'setting' => [
+            'type' => 'checkbox',
+            'label' => 'Enabled Locales',
+            'options' => ['de' => 'German', 'en' => 'English'],
+            'live' => $live,
+        ],
+        'data' => ['localesEnabled' => ['de']],
+        'errors' => new \Illuminate\Support\ViewErrorBag,
+    ])->render();
+
+    expect($html)->toContain($expected.'="data.localesEnabled"');
+
+    if (! $live) {
+        expect($html)->not->toContain('wire:model.live');
+    }
+})->with([
+    'live' => [true, 'wire:model.live'],
+    'not live' => [false, 'wire:model'],
+]);
