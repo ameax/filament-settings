@@ -23,7 +23,8 @@
             'value' => $value,
             'required' => $required,
             'placeholder' => $placeholder,
-            'helper' => $helper
+            'helper' => $helper,
+            'live' => (bool) ($setting['live'] ?? false),
         ])
     </div>
 @endif
