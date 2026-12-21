@@ -32,6 +32,12 @@ class FilamentSettingsPlugin implements Plugin
 
     public static function get(): static
     {
-        return filament(app(static::class)->getId());
+        $plugin = filament(app(static::class)->getId());
+
+        if (! $plugin instanceof static) {
+            throw new \LogicException('The filament-settings plugin is not registered on the current panel.');
+        }
+
+        return $plugin;
     }
 }

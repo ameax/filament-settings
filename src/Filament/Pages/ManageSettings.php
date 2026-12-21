@@ -115,7 +115,7 @@ class ManageSettings extends Page
                 if (isset($setting['validation'])) {
                     $mappedKey = $this->getMappedKey($key);
                     $rules['data.'.$mappedKey] = $setting['validation'];
-                    $attributes['data.'.$mappedKey] = __($setting['label']) ?? $key;
+                    $attributes['data.'.$mappedKey] = isset($setting['label']) ? __($setting['label']) : $key;
                 }
             }
         }
